@@ -19,7 +19,7 @@ class BinaryHeapTest {
         return heap;
     }
 
-    // Exemple de l'enunciat. Treu el @Disabled quan la Pau tingui swap fet.
+    // Exemple de l'enunciat. Treu el @Disabled quan el Pau tingui swap fet.
     @Disabled("Pendent: swap")
     @Test
     void swap() {
