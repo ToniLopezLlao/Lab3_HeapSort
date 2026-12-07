@@ -94,9 +94,7 @@ public class HeapSort {
         }
 
         /**
-         * parent, left i right retornen l'index de l'array on són els elements pare,
-         * fill esquerra i fill dret de l'element ubicat a elements[i].
-         *
+         * parent retorna l'index de l'element que en estructura d'arbre binari és el pare de elements[i].
          */
 
         // Toni, fes un test que comprova que parent(left(i)) == parent(right(i)) == i
@@ -105,9 +103,17 @@ public class HeapSort {
             return (i - 1) / 2;
         }
 
+        /**
+         * left() retorna l'index de l'element que en estructura d'arbre binari és el fill esquerre de elements[i].
+         */
+
         int left(int i) {
             return 2 * i + 1;
         }
+
+        /**
+         * right() retorna l'index de l'element que en estructura d'arbre binari és el fill dret de elements[i].
+         */
 
         int right(int i) {
             return 2 * i + 2;
@@ -129,10 +135,16 @@ public class HeapSort {
 
         // Funcions auxiliars
 
+        /**
+         * Retorna 1, 0 o -1 segons si i és més gran que j.
+         */
         boolean isGreaterOrEqual(int i, int j) {
             return comparator.compare(elements[i], elements[j]) >= 0;
         }
 
+        /**
+         * Retorna el valor més gran entre i,j i k.
+         */
         int whoIsBigger(int i, int j, int k) {
             int bigger = i;
 
