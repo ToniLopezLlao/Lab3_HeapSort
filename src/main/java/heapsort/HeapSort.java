@@ -57,29 +57,38 @@ public class HeapSort {
         }
 
         /**
-         * Arregla cap avall el node i. Treballa amb heapSize, NO amb elements.length.
+         * Arregla cap avall el node i. Treballa amb heapSize, NO amb elements.length. Si ha fet un canvi (amb swap()),
+         * ha de recursivament arreglar tot el subarbre on ha fet el canvi, fins que tot el heap modificat sigui correcte.
          */
         void siftDown(int i) {
-            if (hasLeft(i) || hasRight(i)) {
-                int left = left(i);
-                int right = right(i);
-                int bigger;
+            int bigger;
+            int leftChild = left(i);
+
+            if (hasLeft(i)) {
+                //Per com funciona un arbre binari, si hi ha fill dret, hi ha fill esquerre.
+                //Llavors per determinar si un node té algun fill només em fa falta preguntar-me si
+                //aquest té un fill esquerre, ja que la taula de veritat de hasLeft(i) || hasRight(i) i
+                // hasLeft(i) sortiria igual menys en el cas que només hi hagués un fill dret, però això és impossible.
+
+                if (hasRight(i)) {
+                    int rightChild = right(i);
+                    bigger = whoIsBigger(i, leftChild, rightChild);
 
 
-                // Com que treballem amb elements, no podem comparar dos elements com ho faríem amb
-                // integrers (<,!=, etc...). S'ha de fer amb comparator.compare().
+                } else {
 
-
-                bigger = whoIsBigger(i, left, right);
-                if (bigger != i) {
-                    if (bigger == left) {
-                        swap(i, left);
-
-                    } else if (bigger == right) {
-                        swap(i, right);
+                    // Com que treballem amb elements, no podem comparar dos elements com ho faríem amb
+                    // int (<,!=, etc...). S'ha de fer amb comparator.compare().
+                    if (isGreaterOrEqual(i, leftChild)) {
+                        bigger = i;
+                    } else {
+                        bigger = leftChild;
                     }
                 }
-
+                if (bigger != i) {
+                    swap(i, bigger);
+                    siftDown(bigger);
+                }
             }
         }
 
@@ -89,17 +98,18 @@ public class HeapSort {
             elements[j] = temp;
         }
 
+
         boolean isRoot(int i) {
             return i == 0;
         }
 
         /**
-         * parent retorna l'index de l'element que en estructura d'arbre binari és el pare de elements[i].
+         * parent() retorna l'index de l'element que en estructura d'arbre binari és el pare de elements[i].
+         * Precondició: i no pot ser 0.
          */
 
-        // Toni, fes un test que comprova que parent(left(i)) == parent(right(i)) == i
+        // Toni, fes un test que comprova que parent(left(i)) == i,  parent(right(i)) == i
         int parent(int i) {
-            // Precondició: i no pot ser 0.
             return (i - 1) / 2;
         }
 
@@ -136,23 +146,26 @@ public class HeapSort {
         // Funcions auxiliars
 
         /**
-         * Retorna 1, 0 o -1 segons si i és més gran que j.
+         * Retorna true si elements[i] és més gran o igual que elements[j]
          */
         boolean isGreaterOrEqual(int i, int j) {
             return comparator.compare(elements[i], elements[j]) >= 0;
         }
 
         /**
-         * Retorna el valor més gran entre i,j i k.
+         * Retorna l'índex (i, j o k) de l'element més gran entre
+         * elements[i], elements[j] i elements[k].
+         * En cas d'empat, retorna l'índex d'un dels empatats, amb ordre i, j, k.
+         * Precondició: i, j i k han de ser dins del heap.
          */
         int whoIsBigger(int i, int j, int k) {
             int bigger = i;
 
-            if (isGreaterOrEqual(j, bigger)) {
+            if (!isGreaterOrEqual(bigger, j)) {
                 bigger = j;
             }
 
-            if (isGreaterOrEqual(k, bigger)) {
+            if (!isGreaterOrEqual(bigger, k)) {
                 bigger = k;
             }
             return bigger;
