@@ -36,7 +36,11 @@ public class HeapSort {
 
         /** Fase 2: va traient l'arrel del heap i la posa al principi del sufix ordenat. */
         void extractMaxs() {
-            throw new UnsupportedOperationException("TODO Toni");
+            while (heapSize > 1) {
+                swap(0, heapSize - 1);
+                heapSize--;
+                siftDown(0);
+            }
         }
 
         // ===================== PAU =====================
