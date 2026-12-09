@@ -4,8 +4,6 @@ import java.util.Comparator;
 
 public class HeapSort {
 
-    // ===================== TONI =====================
-
     public static <E> void sort(E[] elements, Comparator<? super E> cmp) {
         new BinaryHeap<>(elements, cmp).heapSort();
     }
@@ -25,7 +23,7 @@ public class HeapSort {
             this.comparator = comparator;
             this.heapSize = 0;
         }
-        
+
         /**
          * Fase 1: heapify. Fase 2: mentre heapSize > 1 -> swap(0, heapSize-1), heapSize--, siftDown(0).
          */
@@ -74,9 +72,7 @@ public class HeapSort {
                     int rightChild = right(i);
                     bigger = whoIsBigger(i, leftChild, rightChild);
 
-
                 } else {
-
                     // Com que treballem amb elements, no podem comparar dos elements com ho faríem amb
                     // int (<,!=, etc...). S'ha de fer amb comparator.compare().
                     if (isGreaterOrEqual(i, leftChild)) {
@@ -98,7 +94,6 @@ public class HeapSort {
             elements[j] = temp;
         }
 
-
         boolean isRoot(int i) {
             return i == 0;
         }
@@ -107,8 +102,6 @@ public class HeapSort {
          * parent() retorna l'index de l'element que en estructura d'arbre binari és el pare de elements[i].
          * Precondició: i no pot ser 0.
          */
-
-        // Toni, fes un test que comprova que parent(left(i)) == i,  parent(right(i)) == i
         int parent(int i) {
             return (i - 1) / 2;
         }
@@ -116,7 +109,6 @@ public class HeapSort {
         /**
          * left() retorna l'index de l'element que en estructura d'arbre binari és el fill esquerre de elements[i].
          */
-
         int left(int i) {
             return 2 * i + 1;
         }
@@ -124,7 +116,6 @@ public class HeapSort {
         /**
          * right() retorna l'index de l'element que en estructura d'arbre binari és el fill dret de elements[i].
          */
-
         int right(int i) {
             return 2 * i + 2;
         }
