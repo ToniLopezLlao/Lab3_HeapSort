@@ -25,9 +25,7 @@ public class HeapSort {
             this.comparator = comparator;
             this.heapSize = 0;
         }
-
-        // ===================== TONI =====================
-
+        
         /**
          * Fase 1: heapify. Fase 2: mentre heapSize > 1 -> swap(0, heapSize-1), heapSize--, siftDown(0).
          */
@@ -46,8 +44,6 @@ public class HeapSort {
                 siftDown(0);
             }
         }
-
-        // ===================== PAU =====================
 
         /**
          * Fase 1: heapSize = elements.length i siftDown de ⌊n/2⌋-1 fins a 0.
