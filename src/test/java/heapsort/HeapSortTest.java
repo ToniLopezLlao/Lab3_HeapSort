@@ -1,6 +1,5 @@
 package heapsort;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -11,8 +10,6 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class HeapSortTest {
 
-    // Treu el @Disabled quan heapify i extractMaxs estiguin fets.
-    @Disabled("Pendent: heapify i extractMaxs")
     @Test
     void emptyArrayIsSorted() {
         Integer[] elements = {};
